@@ -70,7 +70,7 @@ The Docker backend address above is for Docker Desktop; configure an address rea
 
 ### Vercel deployment
 
-Vercel uses the root-level `Dockerfile.vercel` to build and run this Razor Pages app as a container function. The normal `Dockerfile` remains available for Railway and other Docker hosts. Keep the Vercel framework preset as **Other**, the root directory at the repository root, and the build/output/install overrides disabled.
+`vercel.json` explicitly defines the portfolio as a container service, builds it with the root-level `Dockerfile.vercel`, and routes all requests to it. The normal `Dockerfile` remains available for Railway and other Docker hosts. Keep the root directory at the repository root and the build/output/install overrides disabled.
 
 The container listens on Vercel's `PORT` environment variable, defaulting to port 80. Set `OLLAMA_URL` in Vercel's environment settings to configure chat. Pushes to `main` trigger production deployments through the connected GitHub repository.
 
