@@ -68,6 +68,14 @@ docker run --rm -p 8080:8080 -e OLLAMA_URL=http://host.docker.internal:11434 dot
 
 The Docker backend address above is for Docker Desktop; configure an address reachable from your container elsewhere. `railway.toml` selects the Dockerfile. The older `nixpacks.toml` targets .NET 9 and is retained as legacy configuration; use the Dockerfile for this .NET 10 project.
 
+### Vercel deployment
+
+Vercel uses the root-level `Dockerfile.vercel` to build and run this Razor Pages app as a container function. The normal `Dockerfile` remains available for Railway and other Docker hosts. Keep the Vercel framework preset as **Other**, the root directory at the repository root, and the build/output/install overrides disabled.
+
+The container listens on Vercel's `PORT` environment variable, defaulting to port 80. Set `OLLAMA_URL` in Vercel's environment settings to configure chat. Pushes to `main` trigger production deployments through the connected GitHub repository.
+
+An ordinary import without `Dockerfile.vercel` does not compile or run the .NET app and can appear Ready while returning `404 NOT_FOUND`. See [Vercel's container image documentation](https://vercel.com/docs/functions/container-images) for the container deployment contract. Container support is currently beta.
+
 ## Browser checks
 
 Scripts in `scripts/` cover desktop, tablet, and mobile sizes, both presentation modes, navigation and chat interactions, motion, and screenshots. Most JavaScript files are Playwright `async page => ...` callbacks for CLI `run-code`, rather than standalone Node.js programs. Several capture scripts reference local design files and need their paths adjusted on another machine.

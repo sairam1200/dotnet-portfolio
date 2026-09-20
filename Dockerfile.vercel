@@ -1,0 +1,16 @@
+# Vercel detects this filename and routes requests to the container.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY MyPortforlioWebsite.csproj nuget.config ./
+RUN dotnet restore MyPortforlioWebsite.csproj
+
+COPY . .
+RUN dotnet publish MyPortforlioWebsite.csproj -c Release --no-restore -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+EXPOSE 80
+# Vercel defaults to port 80; honor a project-level PORT override too.
+ENTRYPOINT ["sh", "-c", "exec dotnet MyPortforlioWebsite.dll --urls \"http://0.0.0.0:${PORT:-80}\""]
