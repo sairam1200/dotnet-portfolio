@@ -1,0 +1,21 @@
+@page
+@{
+    ViewData["Title"] = "Summary";
+    var mode = Request.Query["mode"].ToString().ToLowerInvariant() == "pencil" ? "pencil" : "forge";
+}
+
+<div class="container page-container summary-page">
+    <header class="page-header" data-reveal><h1>Professional Summary</h1><p>Software engineering, product development, automotive applications, AI, automation, and cloud delivery.</p></header>
+    <section class="summary-card template-card" data-reveal>
+        <div class="experience-highlight"><div class="highlight-icon">&lt;/&gt;</div><div><h2>Lead Developer at Gaddr</h2><p>4+ years of backend development at Glimma AI (Sparly AB), ECARX and Gaddr. Full-time at Gaddr since August 2024; Tech Lead since February 2025.</p></div></div>
+        <div class="summary-content">
+            <p>I build systems across automotive, automation, agriculture and IT. My experience combines commercial software and backend development with academic automation projects and agricultural thesis research.</p>
+            <h3>Core Expertise</h3>
+            <div class="tech-stack"><span>C++</span><span>C#</span><span>.NET</span><span>Java</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>NestJS</span><span>Redis</span><span>Python</span><span>Azure</span><span>PostgreSQL</span><span>Docker</span></div>
+            <p>I enjoy creating responsive products, scalable microservices, embedded integrations, CI/CD workflows, and machine-vision systems that improve reliability and user experience.</p>
+            <h3>What Drives Me</h3>
+            <ul class="check-list"><li>Building Gaddr into a useful, dependable social platform</li><li>Solving complex technical and product challenges</li><li>Delivering measurable, user-focused outcomes</li><li>Continuous learning across software and automation</li></ul>
+        </div>
+    </section>
+    <div class="back-row"><a class="btn btn-primary btn-lg" asp-page="/Index" asp-route-mode="@mode">← Back to Portfolio</a></div>
+</div>

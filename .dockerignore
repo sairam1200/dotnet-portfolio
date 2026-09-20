@@ -1,0 +1,13 @@
+﻿.git
+bin
+obj
+out
+output
+tmp
+.playwright-cli
+node_modules
+.vs
+.env
+.env.*
+*.pfx
+*.p12

@@ -1,0 +1,17 @@
+@page
+@{
+    ViewData["Title"] = "Certifications";
+    var mode = Request.Query["mode"].ToString().ToLowerInvariant() == "pencil" ? "pencil" : "forge";
+}
+
+<div class="container page-container certifications-page">
+    <header class="page-header" data-reveal><h1>Certifications & Training</h1><p>Continuous learning across cloud, robotics, software, data, and security.</p></header>
+    <section class="certification-list template-card" data-reveal>
+        <article><span>01</span><div><h2>Robot Certificate</h2><p>ABB Industries · Industrial robot control and operation.</p></div></article>
+        <article><span>02</span><div><h2>Data Analysis with Python</h2><p>Applied data preparation, analysis, and interpretation.</p></div></article>
+        <article><span>03</span><div><h2>Ethical Hacking</h2><p>IIT Hyderabad · Security and ethical testing foundations.</p></div></article>
+        <article><span>04</span><div><h2>Java SE 8 Programmer I</h2><p>Java language and object-oriented programming fundamentals.</p></div></article>
+        <article><span>05</span><div><h2>Microsoft Azure Cloud</h2><p>Azure cloud services, architecture, and deployment concepts.</p></div></article>
+    </section>
+    <div class="back-row"><a class="btn btn-primary btn-lg" asp-page="/Index" asp-route-mode="@mode">← Back to Portfolio</a></div>
+</div>

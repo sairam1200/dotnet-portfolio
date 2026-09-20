@@ -1,0 +1,213 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Sairam Chikkala - Lead Developer";
+    var mode = Request.Query["mode"].ToString().ToLowerInvariant() == "pencil" ? "pencil" : "forge";
+}
+
+<section class="hero" id="home">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container hero-inner">
+        <p class="eyebrow hero-kicker" data-reveal>Lead Developer · Backend Engineering · AI</p>
+        <h1 class="hero-title" aria-label="From idea to impact">
+            <span data-reveal>From Idea</span>
+            <span data-reveal>To Impact</span>
+        </h1>
+        <div class="hero-portrait portrait-duotone portrait-photo" data-reveal>
+            <img src="~/images/sairam-transparent.png" width="1145" height="1374" alt="Naga Veera Sai Ram" fetchpriority="high" />
+        </div>
+        <div class="hero-intro" data-reveal>
+            <p>Building products at the intersection of</p>
+            <h2>AI, Automation &amp; Software</h2>
+            <small>From product strategy and responsive interfaces to scalable cloud infrastructure.</small>
+        </div>
+        <a class="pill-button hero-action" href="#work" data-reveal>Let's connect <span>↗</span></a>
+        <a class="orbit-link" href="#about" aria-label="Scroll down to explore the portfolio">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="hero-scroll-path" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" /></defs>
+                <text><textPath href="#hero-scroll-path">SCROLL TO EXPLORE · SCROLL TO EXPLORE · </textPath></text>
+            </svg>
+            <b aria-hidden="true">↓</b>
+        </a>
+    </div>
+</section>
+
+<section class="section about-section" id="about">
+    <div class="container about-grid">
+        <div class="metric-stair" aria-label="Career metrics" data-reveal>
+            <div class="metric metric-one"><strong>4+</strong><span>Years in backend development</span></div>
+            <div class="metric metric-two"><strong>3</strong><span>Software employers</span></div>
+            <div class="metric metric-three"><strong>2025</strong><span>Leading teams since February</span></div>
+            <div class="metric metric-four"><strong>2</strong><span>Completed bachelor degrees</span></div>
+            <div class="metric metric-five"><strong>4</strong><span>Industry contexts</span></div>
+        </div>
+        <div class="about-copy" data-reveal>
+            <p class="eyebrow">From product vision to</p>
+            <h2>Product Reality</h2>
+            <p>I'm Sairam Chikkala, a Lead Developer with 4+ years of backend development at Glimma AI (Sparly AB), ECARX and Gaddr. My systems work spans automotive, automation, agriculture and IT, including academic projects and thesis research.</p>
+            <p><strong>Transforming uncertainty into clear product direction.</strong></p>
+            <p>I combine engineering discipline, thoughtful interaction design, and dependable infrastructure to create software people can trust and enjoy using.</p>
+            <a class="circle-arrow" asp-page="/Summary" asp-route-mode="@mode" aria-label="Read professional summary">↗</a>
+        </div>
+        <div class="about-portrait portrait-duotone portrait-photo" data-reveal>
+            <img src="~/images/sairam-transparent.png" width="1145" height="1374" alt="" loading="lazy" />
+        </div>
+    </div>
+</section>
+
+<section class="section education-preview" id="education">
+    <div class="container">
+        <header class="section-heading centered" data-reveal>
+            <p class="eyebrow">Learning that compounds</p>
+            <h2>My <em>Education</em></h2>
+            <p>A foundation in computer science strengthened by applied AI, automation, cloud, and industrial engineering.</p>
+        </header>
+        <div class="education-grid">
+            <a class="education-tile" asp-page="/Education" asp-route-mode="@mode" data-reveal>
+                <span>In progress - Expected Jan 2027</span><h3>MS in AI &amp;<br />Automation</h3><p>University West · Sweden</p>
+            </a>
+            <a class="education-tile" asp-page="/Education" asp-route-mode="@mode" data-reveal>
+                <span>Completed Jan 2023</span><h3>BS in Computer<br />Science</h3><p>Blekinge Institute of Technology</p>
+            </a>
+            <a class="education-tile" asp-page="/Education" asp-route-mode="@mode" data-reveal>
+                <span>Aug 2018 - Jan 2023</span><h3>BTech in Computer<br />Science</h3><p>JNTUK · BTH collaborative programme</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section expertise-section" id="expertise">
+    <div class="container expertise-stage">
+        <article class="expertise-callout expertise-ai" data-reveal>
+            <span>01</span><h3>Artificial Intelligence</h3><p>Machine vision, deep learning, and intelligent systems that turn data into useful decisions.</p>
+            <div class="capability-meta"><small>VISION · ML · AGENTS</small><i><b></b></i></div>
+        </article>
+        <article class="expertise-callout expertise-creative" data-reveal>
+            <span>02</span><h3>Creative Technology</h3><p>Interfaces and interactions where technology feels intuitive, focused, and human.</p>
+            <div class="capability-meta"><small>MOTION · WEB · 3D</small><i><b></b></i></div>
+        </article>
+        <div class="expertise-orbit" data-reveal>
+            <div class="expertise-rings" aria-hidden="true">
+                <i class="expertise-ring ring-outer"></i>
+                <i class="expertise-ring ring-middle"></i>
+                <i class="expertise-ring ring-inner"></i>
+                <i class="orbit-ticks"></i>
+                <i class="orbit-sweep"></i>
+                <span class="orbit-node node-cyan"></span>
+                <span class="orbit-node node-red"></span>
+            </div>
+            <div class="orbit-coordinates" aria-hidden="true"><span>N / 00</span><span>E / 90</span><span>S / 180</span><span>W / 270</span></div>
+            <div class="orbit-core">
+                <div class="core-status"><span><i></i> LIVE CAPABILITY MAP</span><b>04 / 04</b></div>
+                <p class="eyebrow">Focused capabilities</p><h2>Areas of <em>Expertise</em></h2><p>Engineering products end to end—from the first system sketch to a reliable release.</p>
+                <div class="core-metrics"><span><b>04</b>industries</span><span><b>03</b>employers</span><span><b>4+</b>years</span></div>
+                <a class="pill-button" asp-page="/Summary" asp-route-mode="@mode">Explore capabilities <span>↗</span></a>
+            </div>
+        </div>
+        <article class="expertise-callout expertise-ux" data-reveal>
+            <span>03</span><h3>User Experience</h3><p>Responsive product flows that reduce friction and keep complex systems understandable.</p>
+            <div class="capability-meta"><small>RESEARCH · UX · A11Y</small><i><b></b></i></div>
+        </article>
+        <article class="expertise-callout expertise-product" data-reveal>
+            <span>04</span><h3>Product Strategy</h3><p>Turning user needs and technical constraints into practical, measurable roadmaps.</p>
+            <div class="capability-meta"><small>VISION · ROADMAP · KPI</small><i><b></b></i></div>
+        </article>
+    </div>
+</section>
+
+<section class="section work-section" id="work">
+    <div class="container">
+        <header class="section-heading work-heading" data-reveal>
+            <div><p class="eyebrow">Selected products and systems</p><h2>Products I've Helped <em>Bring to Life</em></h2><p>Engineering that joins strong product thinking with dependable delivery.</p></div>
+            <a class="pill-button" asp-page="/Projects" asp-route-mode="@mode">View all <span>↗</span></a>
+        </header>
+
+        <div class="case-study case-study-gaddr" data-reveal>
+            <div class="case-visual gaddr-brand-visual">
+                <a class="gaddr-brand-name" href="https://gaddr.com" target="_blank" rel="noopener">gaddr<span>.</span></a>
+                <canvas data-gaddr-orb data-mode="react" data-size="280" width="560" height="560" role="img" aria-label="Gaddr purple orbital brand mark"></canvas>
+                <p class="gaddr-brand-caption">Search. Connect. Build.</p>
+                <nav class="gaddr-product-links" aria-label="Explore Gaddr products">
+                    <a href="https://search.gaddr.com" target="_blank" rel="noopener">Search <span>Discovery</span></a>
+                    <a href="https://me.gaddr.com" target="_blank" rel="noopener">Me <span>Identity</span></a>
+                    <a href="https://jobs.gaddr.com" target="_blank" rel="noopener">Jobs <span>Work</span></a>
+                    <a href="https://mail.gaddr.com" target="_blank" rel="noopener">Mail <span>Inbox</span></a>
+                </nav>
+            </div>
+            <div class="case-copy">
+                <p class="case-label">Social Discovery · Lead Developer</p>
+                <h3>Gaddr Platform</h3>
+                <p>A responsive social product built around personalized discovery, trending search, history-aware experiences, and dependable deployment.</p>
+                <ul><li>Personalized product flows</li><li>Responsive cross-platform UI</li><li>Linux, Docker, PostgreSQL infrastructure</li></ul>
+                <a class="pill-button" asp-page="/Projects" asp-route-mode="@mode">View case study <span>↗</span></a>
+            </div>
+        </div>
+
+        <div class="case-study case-study-automation" data-reveal>
+            <div class="case-copy">
+                <p class="case-label">Industry 4.0 · Machine Vision</p>
+                <h3>Automation Systems</h3>
+                <p>Smart-factory engineering that combines PLC control, AGV simulation, computer vision, REST services, and industrial robotics.</p>
+                <ul><li>Siemens PLC &amp; TwinCAT</li><li>Python, OpenCV &amp; MySQL</li><li>ABB RAPID robotics</li></ul>
+                <a class="pill-button" asp-page="/Projects" asp-route-mode="@mode">View case study <span>↗</span></a>
+            </div>
+            <figure class="case-visual case-photo">
+                <img src="~/images/automation-case-study.jpg" width="1400" height="878" alt="Blue industrial robotic arm handling a panel on a factory assembly line" loading="lazy" decoding="async" />
+                <figcaption class="photo-credit-icon"><a href="https://unsplash.com/photos/blue-industrial-robot-arm-in-factory-sz1CHL7Pky0" target="_blank" rel="noopener" aria-label="View illustrative photo by Homa Appliances on Unsplash (opens in a new tab)" title="Photo: Homa Appliances / Unsplash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a></figcaption>
+            </figure>
+        </div>
+
+        <div class="case-study case-study-ai" data-reveal>
+            <div class="case-visual phone-visual" aria-hidden="true"><div class="phone-shell"><div class="phone-speaker"></div><div class="assistant-orb"><i></i></div><p>How can I help?</p><span></span><span></span><span></span></div></div>
+            <div class="case-copy">
+                <p class="case-label">AI Product · Conversational Interface</p>
+                <h3>Portfolio Assistant</h3>
+                <p>A contextual assistant that helps visitors understand my experience, projects, and technical strengths without leaving the portfolio.</p>
+                <ul><li>Focused portfolio knowledge</li><li>Accessible interaction flow</li><li>Graceful service fallback</li></ul>
+                <button class="pill-button js-open-chat" type="button">Try assistant <span>↗</span></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section career-section" id="experience">
+    <div class="career-glow" aria-hidden="true"></div>
+    <div class="container career-grid">
+        <div class="career-copy" data-reveal>
+            <p class="eyebrow">A career built through shipped systems</p>
+            <h2>Pushing Boundaries <em>Since 2022</em></h2>
+            <p>From social discovery and automotive software to industrial automation and cloud engineering.</p>
+            <ol class="career-list">
+                <li><span>01</span><div><h3>Lead Developer</h3><p>Gaddr · Aug 2024 - Present; Tech Lead since Feb 2025</p></div></li>
+                <li><span>02</span><div><h3>Automotive Software &amp; Backend</h3><p>ECARX · Aug 2023 - Aug 2024</p></div></li>
+                <li><span>03</span><div><h3>Machine Learning &amp; Backend</h3><p>Glimma AI (Sparly AB) · Aug 2022 - Aug 2023</p></div></li>
+            </ol>
+            <a class="pill-button" asp-page="/Experience" asp-route-mode="@mode">Full experience <span>↗</span></a>
+        </div>
+        <div class="career-portrait portrait-duotone portrait-photo" data-reveal><span class="career-number">4+</span><img src="~/images/sairam-transparent.png" width="1145" height="1374" alt="Sai Ram" loading="lazy" /></div>
+    </div>
+</section>
+
+<section class="section principles-section">
+    <div class="container">
+        <header class="section-heading principles-heading" data-reveal><div><p class="eyebrow">How I approach the work</p><h2>What Teams Can <em>Expect</em></h2></div><div class="slider-arrows" aria-hidden="true"><span>←</span><span>→</span></div></header>
+        <div class="principles-track">
+            <blockquote data-reveal><b>“</b><p>Strong products begin by making the real user problem unmistakably clear.</p><footer>01 · Product clarity</footer></blockquote>
+            <blockquote data-reveal><b>“</b><p>Complex engineering should become a simple, dependable experience for the person using it.</p><footer>02 · User focus</footer></blockquote>
+            <blockquote data-reveal><b>“</b><p>Performance, accessibility, and reliability are product features—not finishing touches.</p><footer>03 · Engineering quality</footer></blockquote>
+            <blockquote data-reveal><b>“</b><p>The best delivery loop is thoughtful, measurable, and continuously improved.</p><footer>04 · Iteration</footer></blockquote>
+        </div>
+    </div>
+</section>
+
+<section class="closing-cta" id="contact">
+    <div class="closing-words" aria-hidden="true">WHENEVER YOU ARE READY</div>
+    <div class="container closing-inner">
+        <div class="closing-copy" data-reveal><p class="eyebrow">Have a product worth building?</p><h2>Let's Build Something<br /><em>Meaningful Together</em></h2><p>I'm open to software engineering roles, product collaborations, and ambitious systems that need clear thinking and reliable execution.</p><a class="pill-button" asp-page="/Contact" asp-route-mode="@mode">Start a conversation <span>↗</span></a></div>
+        <div class="closing-portrait portrait-duotone portrait-photo" data-reveal><img src="~/images/sairam-transparent.png" width="1145" height="1374" alt="" loading="lazy" /></div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/gaddr-brand-orb.js" asp-append-version="true" defer></script>
+}

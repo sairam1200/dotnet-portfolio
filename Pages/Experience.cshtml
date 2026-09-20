@@ -1,0 +1,112 @@
+@page
+@{
+    ViewData["Title"] = "Experience";
+    var mode = Request.Query["mode"].ToString().ToLowerInvariant() == "pencil" ? "pencil" : "forge";
+}
+
+<div class="container page-container experience-page">
+    <header class="page-header" data-reveal>
+        <h1>Professional Experience</h1>
+        <p>My journey through product development, software engineering, automotive applications, cloud systems, and industrial automation.</p>
+    </header>
+
+    <section class="timeline" aria-label="Employment timeline">
+        <article class="timeline-item" data-reveal>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="experience-card">
+                <header class="experience-card-header">
+                    <div class="company-logo gaddr-logo" aria-hidden="true">G</div>
+                    <div>
+                        <h2>Lead Developer</h2>
+                        <h3>Gaddr</h3>
+                        <p class="job-period">Full-time Aug 2024 - Present; Tech Lead Feb 2025 - Present · Stockholm, Sweden</p>
+                    </div>
+                </header>
+                <div class="experience-card-body">
+                    <p>Building Gaddr, a responsive social discovery platform focused on personalized content, trending search, and dependable cross-platform experiences.</p>
+                    <div class="tech-stack"><span>TypeScript</span><span>Next.js</span><span>NestJS</span><span>Redis</span><span>PostgreSQL</span><span>Docker</span><span>Linux</span></div>
+                    <ul class="achievements">
+                        <li>Building platform architecture, APIs, authentication, WebSockets, caching and background jobs.</li>
+                        <li>Operating deployment workflows across Linux, Docker, reverse-proxy, and private-network infrastructure.</li>
+                        <li>Developing authenticated MCP tools with typed schemas, JSON-RPC and REST/CQRS parity; researching GraphRAG matching.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="timeline-item" data-reveal>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="experience-card">
+                <header class="experience-card-header">
+                    <div class="company-logo"><img src="~/images/ecarx_logo.jpg" width="64" height="64" alt="ECARX" /></div>
+                    <div>
+                        <h2>Automotive Applications Engineer</h2>
+                        <h3>ECARX · Consulting Volvo Cars</h3>
+                        <p class="job-period">Aug 2023 - Aug 2024 · Göteborg, Sweden</p>
+                    </div>
+                </header>
+                <div class="experience-card-body">
+                    <p>Developed automotive applications and backend software, including Volvo EX30 infotainment and battery pre-heating signal flows.</p>
+                    <div class="tech-stack"><span>C++</span><span>Kotlin</span><span>Java</span><span>Linux</span><span>Azure</span></div>
+                    <ul class="achievements">
+                        <li>Tested positive and negative UI scenarios using DHU on Linux and integrated ECU/MCU hardware.</li>
+                        <li>Deployed Azure microservices and prototyped automotive solutions with Raspberry Pi.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="timeline-item" data-reveal><div class="timeline-dot" aria-hidden="true"></div><div class="experience-card"><header class="experience-card-header"><div class="company-logo text-logo" aria-hidden="true">Gl</div><div><h2>Machine Learning &amp; Backend Development</h2><h3>Glimma AI (Sparly AB)</h3><p class="job-period">Aug 2022 - Aug 2023</p></div></header><div class="experience-card-body"><p>Developed models for failing-sensor detection and disease-spread prediction. Worked on ECG modelling with quantization toward a 2 MB model-size target, using classification, supervised and unsupervised learning, and fine-tuning.</p><div class="tech-stack"><span>Machine Learning</span><span>Quantization</span><span>Classification</span><span>Backend</span></div></div></div></article>
+    </section>
+    <header class="page-header" data-reveal><h2>Academic Projects &amp; Research</h2><p>Thesis and university work, separate from employment.</p></header>
+    <section class="timeline" aria-label="Academic projects and research">
+        <article class="timeline-item" data-reveal>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="experience-card">
+                <header class="experience-card-header">
+                    <div class="company-logo text-logo" aria-hidden="true">OF</div>
+                    <div>
+                        <h2>Master's Thesis in Automation Engineering</h2>
+                        <h3>Optifruit Robotics AB · Academic research</h3>
+                        <p class="job-period">Feb 2025 - Jun 2025 · Stockholm, Sweden</p>
+                    </div>
+                </header>
+                <div class="experience-card-body">
+                    <p>Researched Multi-Modal Deep Learning for Automated Detection of European Canker in Apple Orchards, with machine vision for orchard monitoring and plant-health detection.</p>
+                    <div class="tech-stack"><span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>RGB-D</span></div>
+                    <ul class="achievements">
+                        <li>Mapped tree structures and analyzed fruit distribution.</li>
+                        <li>Integrated Kinect v1 RGB-D cameras and optical sensors for real-time plant-health detection.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="timeline-item" data-reveal>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="experience-card">
+                <header class="experience-card-header">
+                    <div class="company-logo text-logo" aria-hidden="true">UW</div>
+                    <div>
+                        <h2>Industry 4.0 Automation - Academic Projects</h2>
+                        <h3>University West</h3>
+                        <p class="job-period">Master programme - In progress · Trollhättan, Sweden</p>
+                    </div>
+                </header>
+                <div class="experience-card-body">
+                    <p>Developed industrial automation, AGV, machine-vision, and robotics solutions for a simulated smart-factory environment.</p>
+                    <div class="tech-stack"><span>Siemens PLC</span><span>TwinCAT</span><span>Python</span><span>OpenCV</span><span>ABB RAPID</span></div>
+                    <ul class="achievements">
+                        <li>Implemented PLC-to-virtual-AGV handshakes, strobe signals, position control, error recovery and HMI safety displays.</li>
+                        <li>Built REST services backed by MySQL to collect, store, and analyze virtual-factory data.</li>
+                        <li>Automated inspection and robot motion using computer vision, calibration, I/O handling, and RAPID.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <article class="timeline-item" data-reveal><div class="timeline-dot" aria-hidden="true"></div><div class="experience-card"><header class="experience-card-header"><div class="company-logo text-logo" aria-hidden="true">Bl</div><div><h2>Machine Learning Thesis</h2><h3>Blekinge Institute of Technology</h3><p class="job-period">Feb 2022 - Aug 2022 - Academic research</p></div></header><div class="experience-card-body"><p>Compared MobileNet, DenseNet, ResNet and VGG for recyclable/non-recyclable waste image classification using Kaggle images, Python, OpenCV and transfer-learning accuracy evaluation.</p><div class="tech-stack"><span>Python</span><span>OpenCV</span><span>Transfer Learning</span></div></div></div></article>
+    </section>
+
+    <div class="back-row"><a class="btn btn-primary btn-lg" asp-page="/Index" asp-route-mode="@mode">← Back to Portfolio</a></div>
+</div>

@@ -1,0 +1,66 @@
+@{
+    var requestedMode = Context.Request.Query["mode"].ToString().ToLowerInvariant();
+    var isPencil = requestedMode == "pencil";
+    var mode = isPencil ? "pencil" : "forge";
+    var alternateMode = isPencil ? "forge" : "pencil";
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "/Index";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sairam Chikkala - Lead Developer with 4+ years of backend experience building Gaddr, automotive, AI, automation, and cloud solutions." />
+    <meta name="theme-color" content="#040711" />
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" href="~/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="mode-@mode">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="site-nav container" aria-label="Primary navigation">
+            <a class="site-logo" asp-page="/Index" asp-route-mode="@mode" aria-label="Sai Ram portfolio home"><span>NV</span>SR.</a>
+            <button class="navbar-toggler" type="button" aria-expanded="false" aria-controls="primary-links"><span class="menu-dot"></span><span>Menu</span></button>
+            <div class="navbar-links" id="primary-links">
+                <div class="nav-panel-head"><span>Navigate</span><button class="nav-close" type="button" aria-label="Close menu">×</button></div>
+                <a asp-page="/Index" asp-route-mode="@mode">Home <span>01</span></a>
+                <a asp-page="/Summary" asp-route-mode="@mode">About <span>02</span></a>
+                <a asp-page="/Experience" asp-route-mode="@mode">Experience <span>03</span></a>
+                <a asp-page="/Projects" asp-route-mode="@mode">Projects <span>04</span></a>
+                <a asp-page="/Education" asp-route-mode="@mode">Education <span>05</span></a>
+                <a asp-page="/Contact" asp-route-mode="@mode">Contact <span>06</span></a>
+                <a class="mode-link" asp-page="@currentPage" asp-route-mode="@alternateMode">@(isPencil ? "Enable live motion" : "Switch to static UI") <span>↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">@RenderBody()</main>
+
+    <footer class="site-footer">
+        <div class="container footer-brand">NVSR.</div>
+        <p>Product-focused software engineering across AI, automation, cloud, and responsive applications.</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a asp-page="/Index" asp-route-mode="@mode">Home</a>
+            <a asp-page="/Summary" asp-route-mode="@mode">About</a>
+            <a asp-page="/Experience" asp-route-mode="@mode">Experience</a>
+            <a asp-page="/Projects" asp-route-mode="@mode">Projects</a>
+            <a asp-page="/Contact" asp-route-mode="@mode">Contact</a>
+            <a asp-page="/Privacy" asp-route-mode="@mode">Privacy</a>
+            <a href="~/files/Sairam-Chikkala-Resume.pdf" download>Résumé</a>
+        </nav>
+        <div class="container footer-bottom"><span>© 2026 Naga Veera Sai Ram</span><span>Hybrid / Onsite</span></div>
+    </footer>
+
+    <button class="scroll-to-top" id="scrollToTop" type="button" title="Back to top" aria-label="Back to top">↑</button>
+    <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatBox" title="Open portfolio assistant"><span>AI</span><i></i></button>
+    <section class="chat-container" id="chatBox" aria-label="Portfolio assistant" hidden>
+        <header class="chat-header"><div><small>AI CONNECTION</small><strong>Portfolio Assistant</strong><span>Ask about my work and skills</span></div><button id="chatClose" type="button" aria-label="Close chat">×</button></header>
+        <div class="chat-messages" id="messages" aria-live="polite"><div class="message bot">Hi! Ask me about Sai Ram's experience, Gaddr, projects, or skills.</div></div>
+        <form class="chat-input" id="chatForm"><label class="sr-only" for="userInput">Message</label><input type="text" id="userInput" autocomplete="off" maxlength="500" placeholder="Type a message..." /><button type="submit" aria-label="Send message">↗</button></form>
+    </section>
+
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
