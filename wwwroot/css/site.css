@@ -115,7 +115,7 @@ em { font-family: Georgia, serif; font-weight: 400; }
 .section-heading.centered { text-align: center; }
 .section-heading.centered > p:last-child { margin-inline: auto; }
 .education-preview { padding-top: 95px; background: linear-gradient(180deg, var(--bg), #040711 60%, var(--bg)); }
-.education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.education-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .education-tile { min-height: 190px; padding: 25px; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012)); border: 1px solid var(--line); transition: .3s var(--ease); }
 .education-tile:hover { border-color: var(--cyan); transform: translateY(-6px); box-shadow: 0 25px 60px rgba(0,0,0,.35); }
 .education-tile span { color: var(--red); font-size: .58rem; font-weight: 800; letter-spacing: .15em; }
