@@ -8,17 +8,17 @@ A personal portfolio for Naga Veera Sai Ram (Sairam Chikkala), built with C# and
 2. **Custom design:** `wwwroot/css/site.css` defines responsive layouts, typography, colors, portrait treatments, and animations. The current interface uses custom CSS and vanilla JavaScript, with no frontend package install or bundler required.
 3. **Interactions:** `wwwroot/js/site.js` handles mobile navigation, scroll reveals, back-to-top navigation, and chat requests. The Gaddr section uses a Canvas orb animation adapted from a user-supplied Gaddr BrandOrbs package.
 4. **Presentation modes:** Forge (`?mode=forge`, the default) enables motion effects. Pencil (`?mode=pencil`) provides a static presentation. The frontend also checks the browser's reduced-motion preference.
-5. **Chat API:** The browser posts to `POST /api/chat/response`. `Controllers/ChatController.cs` forwards the message through `IHttpClientFactory` to an Ollama-compatible `/api/chat` endpoint. The model named in the source is `minimax-m2.7:cloud`; access depends on the selected Ollama service.
+5. **R?sum? assistant:** The left panel uses LangChain, Gemini Flash and a local keyword index. Highlight a skill or experience and choose Ask why for a grounded answer with page citations.
 6. **Verification and deployment:** Playwright browser scripts cover routes, viewports, interactions, motion, and screenshots. A PowerShell script measures local load timings. A multi-stage Dockerfile packages the .NET app, and Railway is configured to use it.
 
-The current project has no additional NuGet `PackageReference` entries and no database. Content is maintained in Razor pages and static assets.
+The chat uses LangChain and the ASP.NET Core MCP SDK, with an in-memory r?sum? index. Content is maintained in Razor pages and static assets.
 
 ## Tools and open-source foundations
 
 | Tool or project | Role |
 | --- | --- |
 | [ASP.NET Core](https://github.com/dotnet/aspnetcore) and [.NET](https://github.com/dotnet/runtime) | C# runtime, Razor Pages, HTTP API, Kestrel, and static assets |
-| [Ollama](https://github.com/ollama/ollama) | External chat integration; the service and model are not bundled |
+| Google Gemini and Gmail | Server-side answer generation and requested r?sum? delivery |
 | [Playwright](https://github.com/microsoft/playwright) | Browser audits, interaction checks, and screenshot capture |
 | [PowerShell](https://github.com/PowerShell/PowerShell) | Local performance measurement script |
 | [Git](https://git-scm.com/) and GitHub | Version control, source hosting, and the build workflow |
@@ -40,16 +40,21 @@ dotnet run --launch-profile http
 
 Open `http://localhost:5283/?mode=forge` or `http://localhost:5283/?mode=pencil`.
 
-### Optional chat service
+### R?sum? assistant setup
 
-Set the backend URL before starting the app:
+For local development, fill in the project-root `.env` file and restart with `dotnet run --launch-profile http`. Existing environment variables take precedence. In production, set the values in your host's secret settings.
 
-```powershell
-$env:OLLAMA_URL = "http://localhost:11434"
-dotnet run --launch-profile http
-```
+| Setting | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Google AI Studio API key. Without it, chat returns labeled r?sum? excerpts. |
+| `GEMINI_MODEL` | Optional model ID. Defaults to `gemini-flash-latest`. |
+| `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` | OAuth credentials authorized by sairamch10@gmail.com with offline access to the Gmail send scope. |
 
-Your Ollama-compatible service must support the model named in `ChatController.cs`; adjust it there if using a different model. The existing controller has a development tunnel fallback, so explicitly set `OLLAMA_URL` for your environment. Chat submissions are forwarded to that service. The portfolio pages work without the chat service; unavailable chat requests receive a temporary-unavailability response.
+To enable delivery, enable Gmail API in the Google Cloud project, configure an OAuth client and consent screen, and authorize the sender account for `https://www.googleapis.com/auth/gmail.send`. Store the resulting offline refresh token and matching client credentials on the server. The Gmail account used in ChatGPT is separate from the website's authorization.
+
+The chat requests a recipient address and sends the fixed `wwwroot/files/Sairam-Chikkala-Resume.pdf` as `Sairam_Chikkala.pdf`. The MCP endpoint at `/mcp` exposes `search_resume` and `request_resume_email`. Calling the latter without an address returns the email prompt. The same delivery service limits repeated requests in each running instance. Set the listed secrets to enable live delivery.
+
+When the r?sum? changes, update the PDF and the page-numbered passages in `Data/resume.json` together. The current edition is the Sairam_Chikkala.pdf identified by the November 25 entry in the local r?sum? records.
 
 ## Build and deploy
 
@@ -72,7 +77,7 @@ The Docker backend address above is for Docker Desktop; configure an address rea
 
 `vercel.json` explicitly defines the portfolio as a container service, builds it with the root-level `Dockerfile.vercel`, and routes all requests to it. The normal `Dockerfile` remains available for Railway and other Docker hosts. Keep the root directory at the repository root and the build/output/install overrides disabled.
 
-The container listens on Vercel's `PORT` environment variable, defaulting to port 80. Set `OLLAMA_URL` in Vercel's environment settings to configure chat. Pushes to `main` trigger production deployments through the connected GitHub repository.
+The container listens on Vercel's `PORT` environment variable, defaulting to port 80. Configure Gemini and Gmail using the server-side settings above. Pushes to `main` trigger production deployments through the connected GitHub repository.
 
 An ordinary import without `Dockerfile.vercel` does not compile or run the .NET app and can appear Ready while returning `404 NOT_FOUND`. See [Vercel's container image documentation](https://vercel.com/docs/functions/container-images) for the container deployment contract. Container support is currently beta.
 

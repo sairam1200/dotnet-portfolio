@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Profile",
+    "topics": "overview introduction background summary who",
+    "page": 1,
+    "text": "Sairam Chikkala is a full-stack software developer pursuing a master's in AI and Automation. He uses large language models in software projects and AI agents to write and review code."
+  },
+  {
+    "title": "Gaddr leadership",
+    "topics": "experience tech lead ownership leadership",
+    "page": 1,
+    "text": "Gaddr AB | Tech Lead (since Dec 2025) | AI Lead Developer (Jun 2025–Nov 2026) Remote (Stockholm) Contributed to 15 full-stack web applications and independently built five end to end."
+  },
+  {
+    "title": "Gaddr Search and Gaddr Me",
+    "topics": "discovery search product platform MCP",
+    "page": 1,
+    "text": "Gaddr Search and Gaddr Me: Architected a single product end to end, unifying search, posts and videos across Google, YouTube, Facebook, Pinterest, Instagram, TikTok, Hacker News and Apple. Deployed a profile search MCP server on Google Cloud Run with rate limiting, pagination, request timeouts and capped retries. Added infinite scrolling; explored MCP tools/call with result limits and distinct empty and error responses. Demo: search.gaddr.com Target: 5,000 users with marketing team support."
+  },
+  {
+    "title": "Gaddr job portal",
+    "topics": "RAG agents matching Gemini",
+    "page": 1,
+    "text": "Job-Seeking Portal: Built a serverless Next.js portal with AI agents that use retrieval-augmented generation (RAG) to find relevant jobs based on a résumé and list company details. Used Anthropic Claude 3 Haiku and Google Gemini 3.1 Flash in the agent workflows. jobs.gaddr.com"
+  },
+  {
+    "title": "Gaddr mail",
+    "topics": "Stalwart email infrastructure",
+    "page": 1,
+    "text": "Email Service (Stalwart Mail): Built a Python app with custom-domain email, DKIM/DMARC, storage and VPS backups. Added AI-assisted writing, spam filtering, labels, aliases and mail change tracking. mail.gaddr.com"
+  },
+  {
+    "title": "Gaddr repository tools",
+    "topics": "Gitea ClickUp MCP",
+    "page": 1,
+    "text": "Private Git Version Control (Gitea): Built a read-only MCP server connecting private Git repositories with ClickUp to track progress, flag issues for review and summarize updates. Developed authenticated MCP integrations with typed schemas, JSON-RPC over HTTP and REST API parity. code.gaddr.com"
+  },
+  {
+    "title": "Gaddr authentication",
+    "topics": "security identity login passkeys",
+    "page": 1,
+    "text": "Authentication: Built a reusable auth microservice with JWT and Google/Facebook OAuth 2.0, using access and refresh tokens. Added passkeys, magic links, email verification codes and Cloudflare Turnstile. auth.gaddr.com"
+  },
+  {
+    "title": "Gaddr infrastructure",
+    "topics": "Redis caching PostgreSQL Docker stack deployment",
+    "page": 1,
+    "text": "Full-stack development and deployment: Built Next.js and Three.js interfaces, NestJS APIs, background jobs and real-time WebSocket updates. Deployed Docker services to production with self-hosted PostgreSQL for application data, Redis for caching, and domains and tunnels configured through an IONOS VPS. Designed Gaddr Drive storage on Raspberry Pi 5 and HP Nickel servers. Also worked with GCP and Kubernetes."
+  },
+  {
+    "title": "ECARX automotive software",
+    "topics": "Volvo cars automotive consulting software developer",
+    "page": 1,
+    "text": "ECARX | Software Developer Consultant Gothenburg, Sweden | Aug 2023–Aug 2024 • Wrote Java service and Kotlin HMI code for Volvo EX30 heating and cooling features based on applicable regulations. Also worked on Google Maps, Spotify and Bluetooth integrations, as well as alerts. • Wrote Java test code and reproduced issues using software mocks to support vehicle verification. • Reviewed logs and HMI behaviour to support OEM fix verification and Google Automotive Services testing on the Volvo EX30 and Polestar 3. Supported Azure-based over-the-air (OTA) software updates."
+  },
+  {
+    "title": "Kani Solutions internship",
+    "topics": "Java backend internship",
+    "page": 1,
+    "text": "Kani Solutions PVT LTD | Internship • Built an end-to-end commercial web application with Spring Boot and JWT authentication. Developed layered services for HTTP requests and responses, used core and advanced Java for MySQL database operations, and worked on the frontend with Angular and .NET. Containerized the application with Docker and deployed it on Microsoft Azure."
+  },
+  {
+    "title": "AI workflow automation",
+    "topics": "Slack ClickUp agent MCP",
+    "page": 2,
+    "text": "AI Workflow Automation: Used Slack and ClickUp updates as context for an AI coding agent. Used MCP Market to refresh the agent’s skills and Loop Library to find new workflows."
+  },
+  {
+    "title": "Agent response notifications",
+    "topics": "Gmail ntfy mobile",
+    "page": 2,
+    "text": "Agent Response Notifications: Set up Gmail and ntfy to deliver agent responses by email and mobile push."
+  },
+  {
+    "title": "Remote CLI",
+    "topics": "PuTTY Tailscale Linux",
+    "page": 2,
+    "text": "Private Remote CLI Access: Built a Python-based setup with PuTTY and Tailscale to run Linux commands on my computer over a private connection, with a web app accessible from iOS and desktop browsers. Demo: terminus-web.vercel.app"
+  },
+  {
+    "title": "Wearable ECG",
+    "topics": "collaboration quantization embedded model targets",
+    "page": 2,
+    "text": "Wearable ECG Beat Counting: Collaboration with a university peer to count heartbeats from sensor ECG waveforms. Targets: over 98% beat-counting accuracy and a model size of 2 MB through quantization for small devices such as smartwatches."
+  },
+  {
+    "title": "Open-source application study",
+    "topics": "payments streaming",
+    "page": 2,
+    "text": "Open-Source Application Study: Analyzed MIT-licensed source code to learn how video streaming, payment workflows, authentication and the Model Context Protocol (MCP) are implemented."
+  },
+  {
+    "title": "Optifruit thesis",
+    "topics": "computer vision agriculture orchard fruit disease research thesis",
+    "page": 2,
+    "text": "European Canker Detection | Master’s thesis, Optifruit Robotics AB | Jan–Apr 2025: Prepared RGB and near- infrared images of apple orchards and evaluated YOLOv8 detection models on images with and without marking tape."
+  },
+  {
+    "title": "University West machine vision",
+    "topics": "OpenCV ArUco inspection automation",
+    "page": 2,
+    "text": "Machine Vision and Image Processing | University West, Trollhättan | Oct 2024–Jan 2025: Built Python/OpenCV systems for object detection, 2D-to-3D modeling and sorting. Used NumPy, binarization, edge detection and color channels to assess needle size, color, orientation and defects. Built a live interface for object detection and measurement using ArUco markers."
+  },
+  {
+    "title": "Mobile applications",
+    "topics": "React Native Android MongoDB",
+    "page": 2,
+    "text": "Mobile Application Development: Built React Native apps using the Android SDK, integrating gyroscope, Bluetooth, multitouch and device-drop alerts. Used MongoDB for a movie catalog with saving, sharing and recommendations."
+  },
+  {
+    "title": "AWS cloud deployment",
+    "topics": "Java coursework cloud projects",
+    "page": 2,
+    "text": "AWS Cloud Application Deployment: Containerized a Java application with Docker and configured AWS virtual machines, storage and a VPC. Deployed a scalable application using compute, storage, database services, Auto Scaling, load balancing and Amazon EMR. Evaluated resource usage and performance using CloudWatch and GT metrics."
+  },
+  {
+    "title": "Applied machine learning",
+    "topics": "academic models algorithms",
+    "page": 2,
+    "text": "Applied Machine Learning: Applied K-means, SVM, KNN, RNNs and decision trees in coursework with MNIST, gas sensor readings, housing data and population data."
+  },
+  {
+    "title": "Technical skills",
+    "topics": "languages tools stack technologies frameworks skills expertise",
+    "page": 2,
+    "text": "Technical Skills Backend Python, Java, TypeScript, SQL, NestJS, Spring Boot, FastAPI, REST APIs, PostgreSQL and Redis. Architecture and cloud Client–server, serverless, microservices, Google Cloud Run and Docker. AI and integrations Gemini and Llama models; OpenAI Codex; agent workflows, RAG, MCP, JSON-RPC 2.0 and OAuth 2.0."
+  },
+  {
+    "title": "Education",
+    "topics": "study studied qualifications degrees masters bachelors",
+    "page": 2,
+    "text": "Education University West, Sweden Master’s studies in AI and Automation; expected January 2027. JNTU Kakinada BTech in Computer Science and Engineering in collaboration with Blekinge Institute of Technology; First Class."
+  },
+  {
+    "title": "Certifications",
+    "topics": "certificates credentials courses",
+    "page": 2,
+    "text": "Certifications Advanced Ethical Hacking Workshop Certificate (IIT Hyderabad, India); Microsoft Certified: Azure Fundamentals; Java SE 8 Programmer (HackerRank, Feb 2023); Data Analysis with Python (freeCodeCamp, Jan 2023)."
+  }
+]
