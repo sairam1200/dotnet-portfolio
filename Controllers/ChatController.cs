@@ -80,22 +80,30 @@ public sealed class ChatController(IHttpClientFactory clients, IConfiguration co
         var model = config["GEMINI_MODEL"] ?? "gemini-flash-latest";
         var client = clients.CreateClient("gemini");
         var requestBody = JsonSerializer.Serialize(payload);
-        async Task<HttpResponseMessage> Generate(string modelId)
+        var streaming = Request.Headers.Accept.Any(value => value == "application/x-ndjson");
+        if (streaming)
         {
-            using var call = new HttpRequestMessage(HttpMethod.Post, $"https://generativelanguage.googleapis.com/v1beta/models/{Uri.EscapeDataString(modelId)}:generateContent");
-            call.Headers.Add("x-goog-api-key", key);
-            call.Content = new StringContent(requestBody, System.Text.Encoding.UTF8, "application/json");
-            return await client.SendAsync(call, ct);
+            Response.ContentType = "application/x-ndjson";
+            Response.Headers.CacheControl = "no-store";
+            await WriteFrame("evidence", fallback);
         }
+        async Task WriteFrame(string kind, object data)
+        {
+            await Response.WriteAsync(JsonSerializer.Serialize(new { kind, data }, JsonSerializerOptions.Web) + "\n", ct);
+            await Response.Body.FlushAsync(ct);
+        }
+        async Task<IActionResult> Finish(object data)
+        {
+            if (!streaming) return Ok(data);
+            await WriteFrame("answer", data);
+            return new EmptyResult();
+        }
+        using var budget = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        budget.CancelAfter(TimeSpan.FromSeconds(30));
         try
         {
-            using var first = await Generate(model);
-            const string backupModel = "gemini-flash-lite-latest";
-            using var backup = model != backupModel && first.StatusCode is System.Net.HttpStatusCode.ServiceUnavailable
-                or System.Net.HttpStatusCode.BadGateway or System.Net.HttpStatusCode.GatewayTimeout
-                ? await Generate(backupModel) : null;
-            var response = backup ?? first;
-            if (!response.IsSuccessStatusCode) return Ok(fallback);
+            using var response = await GeminiTransport.GenerateAsync(client, model, key, requestBody, budget.Token);
+            if (response is null || !response.IsSuccessStatusCode) return await Finish(fallback);
             using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
             if (json.RootElement.TryGetProperty("candidates", out var candidates) && candidates.GetArrayLength() > 0 &&
                 candidates[0].TryGetProperty("content", out var content) && content.TryGetProperty("parts", out var parts))
@@ -109,12 +117,12 @@ public sealed class ChatController(IHttpClientFactory clients, IConfiguration co
                 {
                     var cited = ids.EnumerateArray().Where(id => id.ValueKind == JsonValueKind.Number && id.TryGetInt32(out var n) && n >= 0 && n < evidence.Length)
                         .Select(id => evidence[id.GetInt32()]).Distinct().Select(p => new { p.Title, p.Url }).ToArray();
-                    return Ok(new { answerSource = "gemini", reply = body.GetString(), sources = cited });
+                    return await Finish(new { answerSource = "gemini", reply = body.GetString(), sources = cited });
                 }
             }
         }
-        catch (Exception e) when (!ct.IsCancellationRequested && e is HttpRequestException or TaskCanceledException or JsonException) { }
-        return Ok(fallback);
+        catch (Exception e) when (!ct.IsCancellationRequested && e is HttpRequestException or OperationCanceledException or JsonException) { }
+        return await Finish(fallback);
     }
 
     private static string? SocialReply(string question)

@@ -132,6 +132,29 @@
         ask.style.top = (rect.top >= height + 8 ? rect.top - height - 6 : Math.min(innerHeight - height, rect.bottom + 5)) + 'px';
     }
 
+    async function readAnswer(response, showEvidence) {
+        if (!response.headers.get('content-type')?.includes('application/x-ndjson'))
+            return response.json();
+        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+        let buffer = '';
+        try {
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) throw new Error('Incomplete answer');
+                buffer += value;
+                let end;
+                while ((end = buffer.indexOf('\n')) >= 0) {
+                    const frame = JSON.parse(buffer.slice(0, end));
+                    buffer = buffer.slice(end + 1);
+                    if (frame.kind === 'answer') return frame.data;
+                    if (frame.kind === 'evidence') showEvidence(frame.data);
+                }
+            }
+        } finally {
+            reader.releaseLock();
+        }
+    }
+
     async function submit(text, selected = null, spoken = false) {
         if (busy) return;
         if (!spoken) stopVoice();
@@ -144,14 +167,28 @@
         addMessage(text, 'user');
         const pending = addMessage(sendingEmail ? 'Sending résumé…' : 'Thinking…', 'bot');
         input.value = '';
+        let evidence = null;
+        const controller = new AbortController();
+        const deadline = sendingEmail ? null : setTimeout(() => controller.abort(), 40000);
         try {
             const response = await fetch('/api/chat/' + (sendingEmail ? 'resume' : 'response'), {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json', Accept: sendingEmail ? 'application/json' : 'application/x-ndjson' },
                 body: JSON.stringify(sendingEmail ? { email: text } : { message: text, previousQuestion,
                     selection: selected?.selection, section: selected?.section })
             });
             if (response.status === 429) throw new Error('Please wait a minute and try again.');
-            const data = await response.json();
+            const data = await readAnswer(response, preview => {
+                evidence = preview;
+                pending.textContent = preview.reply;
+                const status = document.createElement('small');
+                status.className = 'answer-source';
+                status.textContent = 'Portfolio sources · Gemini is drafting a reply…';
+                pending.append(status);
+                messages.scrollTop = messages.scrollHeight;
+            }).catch(error => {
+                if (evidence) return evidence;
+                throw error;
+            });
             pending.textContent = data.reply || 'Please check your input and try again.';
             if (spoken && voiceTurn && window.speechSynthesis && !data.askEmail) {
                 const speech = new SpeechSynthesisUtterance(pending.textContent);
@@ -182,6 +219,7 @@
             if (spoken) stopVoice();
             pending.textContent = error.message.startsWith('Please wait') ? error.message : (sendingEmail ? 'Email delivery could not be confirmed. Please check before retrying.' : 'The chat couldn’t load an answer. Check your connection and try again.');
         } finally {
+            clearTimeout(deadline);
             panel.classList.remove('is-thinking');
             form.querySelector('[type="submit"]').disabled = emailButton.disabled = busy = false;
             messages.scrollTop = messages.scrollHeight;
