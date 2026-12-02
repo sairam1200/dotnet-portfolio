@@ -6,6 +6,60 @@
     const mobile = matchMedia('(max-width: 760px)');
     let context = null, previousQuestion = '', busy = false, collectingEmail = false;
     let opener = launcher;
+    const mic = byId('voiceToggle');
+    let recognition = null, voiceTurn = false;
+
+    function stopVoice() {
+        voiceTurn = false;
+        if (recognition) recognition.abort();
+        window.speechSynthesis?.cancel();
+        mic.setAttribute('aria-pressed', 'false');
+        mic.setAttribute('aria-label', 'Start voice chat');
+        mic.title = 'Start voice chat';
+    }
+
+    mic.onclick = () => {
+        if (voiceTurn || recognition) { stopVoice(); return; }
+        if (busy || collectingEmail) return;
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Recognition) {
+            addMessage('Voice input is unavailable in this browser. You can type your question here.', 'bot');
+            return;
+        }
+        const listener = new Recognition();
+        recognition = listener;
+        listener.lang = document.documentElement.lang || 'en';
+        voiceTurn = true;
+        mic.setAttribute('aria-pressed', 'true');
+        mic.setAttribute('aria-label', 'Stop voice chat');
+        mic.title = 'Stop voice chat';
+        const status = addMessage('Listening…', 'bot');
+        let submitted = false;
+        listener.onresult = e => {
+            if (!voiceTurn || submitted) return;
+            const question = e.results[0][0].transcript.trim().slice(0, 500);
+            if (!question) return;
+            submitted = true;
+            status.remove();
+            submit(question, null, true);
+        };
+        listener.onerror = e => {
+            if (e.error === 'aborted') status.remove();
+            else status.textContent = e.error === 'not-allowed' ? 'Allow microphone access in your browser to use voice chat.' : 'I couldn’t hear a question. Try the microphone again or type below.';
+        };
+        listener.onend = () => {
+            recognition = null;
+            if (!submitted) {
+                if (status.textContent === 'Listening…') status.remove();
+                stopVoice();
+            }
+        };
+        try { listener.start(); } catch {
+            recognition = null;
+            stopVoice();
+            status.textContent = 'Microphone unavailable. You can type your question below.';
+        }
+    };
 
     function syncLayout() {
         for (const item of document.querySelectorAll('body > header, main, body > footer, #scrollToTop'))
@@ -23,6 +77,7 @@
 
     function closeChat() {
         if (panel.hidden) return;
+        stopVoice();
         panel.hidden = true;
         document.body.classList.remove('chat-open');
         launcher.setAttribute('aria-expanded', 'false');
@@ -41,6 +96,8 @@
 
     function emailMode(active) {
         collectingEmail = active;
+        mic.disabled = active;
+        if (active) stopVoice();
         input.value = '';
         input.type = active ? 'email' : 'text';
         input.autocomplete = active ? 'email' : 'off';
@@ -75,15 +132,17 @@
         ask.style.top = (rect.top >= height + 8 ? rect.top - height - 6 : Math.min(innerHeight - height, rect.bottom + 5)) + 'px';
     }
 
-    async function submit(text, selected = null) {
+    async function submit(text, selected = null, spoken = false) {
         if (busy) return;
+        if (!spoken) stopVoice();
         const sendingEmail = collectingEmail;
         busy = true;
+        panel.classList.toggle('is-thinking', !sendingEmail);
         ask.hidden = true;
-        form.querySelector('button').disabled = emailButton.disabled = true;
+        form.querySelector('[type="submit"]').disabled = emailButton.disabled = true;
         prompts.hidden = true;
         addMessage(text, 'user');
-        const pending = addMessage(sendingEmail ? 'Sending résumé…' : 'Checking the résumé…', 'bot');
+        const pending = addMessage(sendingEmail ? 'Sending résumé…' : 'Thinking…', 'bot');
         input.value = '';
         try {
             const response = await fetch('/api/chat/' + (sendingEmail ? 'resume' : 'response'), {
@@ -94,9 +153,21 @@
             if (response.status === 429) throw new Error('Please wait a minute and try again.');
             const data = await response.json();
             pending.textContent = data.reply || 'Please check your input and try again.';
+            if (spoken && voiceTurn && window.speechSynthesis && !data.askEmail) {
+                const speech = new SpeechSynthesisUtterance(pending.textContent);
+                speech.lang = document.documentElement.lang || 'en';
+                speech.onend = speech.onerror = () => { if (voiceTurn) stopVoice(); };
+                window.speechSynthesis.speak(speech);
+            } else if (spoken) stopVoice();
             if (sendingEmail && response.ok) emailMode(false);
             if (data.askEmail) emailMode(true);
             if (data.sources?.length) previousQuestion = selected?.selection || text;
+            if (data.answerSource) {
+                const label = document.createElement('small');
+                label.className = 'answer-source';
+                label.textContent = data.answerSource === 'gemini' ? 'Answered by Gemini' : 'From portfolio sources';
+                pending.append(label);
+            }
             const sources = [...(data.sources || [])];
             if (sendingEmail && !response.ok) sources.push({ title: 'Download résumé', url: '/files/Sairam-Chikkala-Resume.pdf' });
             for (const source of sources) {
@@ -108,14 +179,25 @@
                 pending.append(link);
             }
         } catch (error) {
-            pending.textContent = error.message.startsWith('Please wait') ? error.message : 'The request could not be confirmed. Please try again.';
+            if (spoken) stopVoice();
+            pending.textContent = error.message.startsWith('Please wait') ? error.message : (sendingEmail ? 'Email delivery could not be confirmed. Please check before retrying.' : 'The chat couldn’t load an answer. Check your connection and try again.');
         } finally {
-            form.querySelector('button').disabled = emailButton.disabled = busy = false;
+            panel.classList.remove('is-thinking');
+            form.querySelector('[type="submit"]').disabled = emailButton.disabled = busy = false;
             messages.scrollTop = messages.scrollHeight;
         }
     }
 
     launcher.onclick = () => openChat(launcher);
+    document.querySelectorAll('[data-ask-project]').forEach(button => {
+        button.onclick = () => {
+            if (busy) return;
+            const title = button.dataset.askProject;
+            openChat(button);
+            emailMode(false);
+            submit('What did Sai Ram do on ' + title + '?', { selection: title, section: 'Projects' });
+        };
+    });
     byId('chatClose').onclick = closeChat;
     document.querySelectorAll('.js-open-chat').forEach(button => button.onclick = () => openChat(button));
     mobile.addEventListener('change', syncLayout);

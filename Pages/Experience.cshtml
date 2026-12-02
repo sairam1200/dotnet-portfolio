@@ -74,10 +74,10 @@
                 </header>
                 <div class="experience-card-body">
                     <p>Researched Multi-Modal Deep Learning for Automated Detection of European Canker in Apple Orchards, with machine vision for orchard monitoring and plant-health detection.</p>
-                    <div class="tech-stack"><span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>RGB-D</span></div>
+                    <div class="tech-stack"><span>Python</span><span>YOLOv8</span><span>RGB/NIR</span></div>
                     <ul class="achievements">
-                        <li>Mapped tree structures and analyzed fruit distribution.</li>
-                        <li>Integrated Kinect v1 RGB-D cameras and optical sensors for real-time plant-health detection.</li>
+                        <li>Prepared RGB and near-infrared images of apple orchards for European canker detection.</li>
+                        <li>Evaluated YOLOv8 models on images with and without marking tape.</li>
                     </ul>
                 </div>
             </div>
@@ -89,7 +89,7 @@
                 <header class="experience-card-header">
                     <div class="company-logo text-logo" aria-hidden="true">UW</div>
                     <div>
-                        <h2>Industry 4.0 Automation - Academic Projects</h2>
+                        <h2 id="plc-programming">Industry 4.0 Automation - Academic Projects</h2>
                         <h3>University West</h3>
                         <p class="job-period">Master programme - In progress · Trollhättan, Sweden</p>
                     </div>
@@ -98,7 +98,7 @@
                     <p>Developed industrial automation, AGV, machine-vision, and robotics solutions for a simulated smart-factory environment.</p>
                     <div class="tech-stack"><span>Siemens PLC</span><span>TwinCAT</span><span>Python</span><span>OpenCV</span><span>ABB RAPID</span></div>
                     <ul class="achievements">
-                        <li>Implemented PLC-to-virtual-AGV handshakes, strobe signals, position control, error recovery and HMI safety displays.</li>
+                        <li>Used TwinCAT 3 to program PLC handshakes, strobe signals, movement tracking, stop and reset handling, and HMI state displays for a simulated AGV.</li>
                         <li>Built REST services backed by MySQL to collect, store, and analyze virtual-factory data.</li>
                         <li>Automated inspection and robot motion using computer vision, calibration, I/O handling, and RAPID.</li>
                     </ul>
@@ -106,7 +106,7 @@
             </div>
         </article>
 
-        <article class="timeline-item" data-reveal><div class="timeline-dot" aria-hidden="true"></div><div class="experience-card"><header class="experience-card-header"><div class="company-logo text-logo" aria-hidden="true">Bl</div><div><h2>Machine Learning Thesis</h2><h3>Blekinge Institute of Technology</h3><p class="job-period">Feb 2022 - Aug 2022 - Academic research</p></div></header><div class="experience-card-body"><p>Compared MobileNet, DenseNet, ResNet and VGG for recyclable/non-recyclable waste image classification using Kaggle images, Python, OpenCV and transfer-learning accuracy evaluation.</p><div class="tech-stack"><span>Python</span><span>OpenCV</span><span>Transfer Learning</span></div></div></div></article>
+        <article class="timeline-item" data-reveal><div class="timeline-dot" aria-hidden="true"></div><div class="experience-card"><header class="experience-card-header"><div class="company-logo text-logo" aria-hidden="true">Bl</div><div><h2>Machine Learning Thesis</h2><h3>Blekinge Institute of Technology</h3><p class="job-period">Feb 2022 - Aug 2022 - Academic research</p></div></header><div class="experience-card-body"><p>Compared MobileNet, DenseNet121, ResNet50 and VGG19 for organic and recyclable waste classification in a joint thesis using Python and TensorFlow/Keras.</p><div class="tech-stack"><span>Python</span><span>OpenCV</span><span>Transfer Learning</span></div></div></div></article>
     </section>
 
     <div class="back-row"><a class="btn btn-primary btn-lg" asp-page="/Index" asp-route-mode="@mode">← Back to Portfolio</a></div>

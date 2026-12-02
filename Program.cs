@@ -1,12 +1,14 @@
 var builder = WebApplication.CreateBuilder(args);
 
-if (builder.Environment.IsDevelopment())
+var localSettings = Path.Combine(builder.Environment.ContentRootPath, ".env");
+if (builder.Environment.IsDevelopment() && File.Exists(localSettings))
 {
-    builder.Configuration.Sources.Insert(0, new Microsoft.Extensions.Configuration.Ini.IniConfigurationSource
+    // Read this one dotfile explicitly. The default content-root provider hides dotfiles.
+    using var stream = File.OpenRead(localSettings);
+    using var values = (ConfigurationRoot)new ConfigurationBuilder().AddIniStream(stream).Build();
+    builder.Configuration.Sources.Insert(0, new Microsoft.Extensions.Configuration.Memory.MemoryConfigurationSource
     {
-        FileProvider = builder.Environment.ContentRootFileProvider,
-        Path = ".env",
-        Optional = true
+        InitialData = values.AsEnumerable()
     });
 }
 
@@ -18,6 +20,7 @@ builder.Services.AddSingleton<MyPortforlioWebsite.Services.ResumeDelivery>();
 builder.Services.AddMcpServer().WithHttpTransport().WithTools<MyPortforlioWebsite.Services.ResumeSearch>()
     .WithTools<MyPortforlioWebsite.Services.ResumeDelivery>();
 builder.Services.AddHttpClient("google", client => client.Timeout = TimeSpan.FromSeconds(25));
+builder.Services.AddHttpClient("gemini", client => client.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = 429;

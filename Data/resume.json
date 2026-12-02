@@ -15,109 +15,218 @@
     "title": "Gaddr Search and Gaddr Me",
     "topics": "discovery search product platform MCP",
     "page": 1,
-    "text": "Gaddr Search and Gaddr Me: Architected a single product end to end, unifying search, posts and videos across Google, YouTube, Facebook, Pinterest, Instagram, TikTok, Hacker News and Apple. Deployed a profile search MCP server on Google Cloud Run with rate limiting, pagination, request timeouts and capped retries. Added infinite scrolling; explored MCP tools/call with result limits and distinct empty and error responses. Demo: search.gaddr.com Target: 5,000 users with marketing team support."
+    "text": "Gaddr Search and Gaddr Me: Architected a single product end to end, unifying search, posts and videos across Google, YouTube, Facebook, Pinterest, Instagram, TikTok, Hacker News and Apple. Deployed a profile search MCP server on Google Cloud Run with rate limiting, pagination, request timeouts and capped retries. Added infinite scrolling; explored MCP tools/call with result limits and distinct empty and error responses. Demo: search.gaddr.com Target: 5,000 users with marketing team support.",
+    "projectId": "gaddr-search-and-gaddr-me",
+    "technologies": [
+      "Next.js",
+      "MCP",
+      "Cloud Run"
+    ],
+    "projectLink": "https://search.gaddr.com"
   },
   {
     "title": "Gaddr job portal",
     "topics": "RAG agents matching Gemini",
     "page": 1,
-    "text": "Job-Seeking Portal: Built a serverless Next.js portal with AI agents that use retrieval-augmented generation (RAG) to find relevant jobs based on a résumé and list company details. Used Anthropic Claude 3 Haiku and Google Gemini 3.1 Flash in the agent workflows. jobs.gaddr.com"
+    "text": "Job-Seeking Portal: Built a serverless Next.js portal with AI agents that use retrieval-augmented generation (RAG) to find relevant jobs based on a résumé and list company details. Used Anthropic Claude 3 Haiku and Google Gemini 3.1 Flash in the agent workflows. jobs.gaddr.com",
+    "projectId": "gaddr-job-portal",
+    "technologies": [
+      "RAG",
+      "Gemini",
+      "Next.js"
+    ],
+    "projectLink": "https://jobs.gaddr.com"
   },
   {
     "title": "Gaddr mail",
     "topics": "Stalwart email infrastructure",
     "page": 1,
-    "text": "Email Service (Stalwart Mail): Built a Python app with custom-domain email, DKIM/DMARC, storage and VPS backups. Added AI-assisted writing, spam filtering, labels, aliases and mail change tracking. mail.gaddr.com"
+    "text": "Email Service (Stalwart Mail): Built a Python app with custom-domain email, DKIM/DMARC, storage and VPS backups. Added AI-assisted writing, spam filtering, labels, aliases and mail change tracking. mail.gaddr.com",
+    "projectId": "gaddr-mail",
+    "technologies": [
+      "Python",
+      "Stalwart"
+    ],
+    "projectLink": "https://mail.gaddr.com"
   },
   {
     "title": "Gaddr repository tools",
     "topics": "Gitea ClickUp MCP",
     "page": 1,
-    "text": "Private Git Version Control (Gitea): Built a read-only MCP server connecting private Git repositories with ClickUp to track progress, flag issues for review and summarize updates. Developed authenticated MCP integrations with typed schemas, JSON-RPC over HTTP and REST API parity. code.gaddr.com"
+    "text": "Private Git Version Control (Gitea): Built a read-only MCP server connecting private Git repositories with ClickUp to track progress, flag issues for review and summarize updates. Developed authenticated MCP integrations with typed schemas, JSON-RPC over HTTP and REST API parity. code.gaddr.com",
+    "projectId": "gaddr-repository-tools",
+    "technologies": [
+      "Gitea",
+      "ClickUp",
+      "MCP"
+    ],
+    "projectLink": "https://code.gaddr.com"
   },
   {
     "title": "Gaddr authentication",
     "topics": "security identity login passkeys",
     "page": 1,
-    "text": "Authentication: Built a reusable auth microservice with JWT and Google/Facebook OAuth 2.0, using access and refresh tokens. Added passkeys, magic links, email verification codes and Cloudflare Turnstile. auth.gaddr.com"
+    "text": "Authentication: Built a reusable auth microservice with JWT and Google/Facebook OAuth 2.0, using access and refresh tokens. Added passkeys, magic links, email verification codes and Cloudflare Turnstile. auth.gaddr.com",
+    "projectId": "gaddr-authentication",
+    "technologies": [
+      "JWT",
+      "OAuth",
+      "Passkeys"
+    ],
+    "projectLink": "https://auth.gaddr.com"
   },
   {
     "title": "Gaddr infrastructure",
     "topics": "Redis caching PostgreSQL Docker stack deployment",
     "page": 1,
-    "text": "Full-stack development and deployment: Built Next.js and Three.js interfaces, NestJS APIs, background jobs and real-time WebSocket updates. Deployed Docker services to production with self-hosted PostgreSQL for application data, Redis for caching, and domains and tunnels configured through an IONOS VPS. Designed Gaddr Drive storage on Raspberry Pi 5 and HP Nickel servers. Also worked with GCP and Kubernetes."
+    "text": "Full-stack development and deployment: Built Next.js and Three.js interfaces, NestJS APIs, background jobs and real-time WebSocket updates. Deployed Docker services to production with self-hosted PostgreSQL for application data, Redis for caching, and domains and tunnels configured through an IONOS VPS. Designed Gaddr Drive storage on Raspberry Pi 5 and HP Nickel servers. Also worked with GCP and Kubernetes.",
+    "projectId": "gaddr-infrastructure",
+    "technologies": [
+      "Docker",
+      "PostgreSQL",
+      "Redis"
+    ]
   },
   {
     "title": "ECARX automotive software",
     "topics": "Volvo cars automotive consulting software developer",
     "page": 1,
-    "text": "ECARX | Software Developer Consultant Gothenburg, Sweden | Aug 2023–Aug 2024 • Wrote Java service and Kotlin HMI code for Volvo EX30 heating and cooling features based on applicable regulations. Also worked on Google Maps, Spotify and Bluetooth integrations, as well as alerts. • Wrote Java test code and reproduced issues using software mocks to support vehicle verification. • Reviewed logs and HMI behaviour to support OEM fix verification and Google Automotive Services testing on the Volvo EX30 and Polestar 3. Supported Azure-based over-the-air (OTA) software updates."
+    "text": "ECARX | Software Developer Consultant Gothenburg, Sweden | Aug 2023–Aug 2024 • Wrote Java service and Kotlin HMI code for Volvo EX30 heating and cooling features based on applicable regulations. Also worked on Google Maps, Spotify and Bluetooth integrations, as well as alerts. • Wrote Java test code and reproduced issues using software mocks to support vehicle verification. • Reviewed logs and HMI behaviour to support OEM fix verification and Google Automotive Services testing on the Volvo EX30 and Polestar 3. Supported Azure-based over-the-air (OTA) software updates.",
+    "projectId": "ecarx-automotive-software",
+    "technologies": [
+      "Java",
+      "Kotlin",
+      "Azure"
+    ]
   },
   {
     "title": "Kani Solutions internship",
     "topics": "Java backend internship",
     "page": 1,
-    "text": "Kani Solutions PVT LTD | Internship • Built an end-to-end commercial web application with Spring Boot and JWT authentication. Developed layered services for HTTP requests and responses, used core and advanced Java for MySQL database operations, and worked on the frontend with Angular and .NET. Containerized the application with Docker and deployed it on Microsoft Azure."
+    "text": "Kani Solutions PVT LTD | Internship • Built an end-to-end commercial web application with Spring Boot and JWT authentication. Developed layered services for HTTP requests and responses, used core and advanced Java for MySQL database operations, and worked on the frontend with Angular and .NET. Containerized the application with Docker and deployed it on Microsoft Azure.",
+    "projectId": "kani-solutions-internship",
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "Angular"
+    ]
   },
   {
     "title": "AI workflow automation",
     "topics": "Slack ClickUp agent MCP",
     "page": 2,
-    "text": "AI Workflow Automation: Used Slack and ClickUp updates as context for an AI coding agent. Used MCP Market to refresh the agent’s skills and Loop Library to find new workflows."
+    "text": "AI Workflow Automation: Used Slack and ClickUp updates as context for an AI coding agent. Used MCP Market to refresh the agent’s skills and Loop Library to find new workflows.",
+    "projectId": "ai-workflow-automation",
+    "technologies": [
+      "Slack",
+      "ClickUp",
+      "MCP"
+    ]
   },
   {
     "title": "Agent response notifications",
     "topics": "Gmail ntfy mobile",
     "page": 2,
-    "text": "Agent Response Notifications: Set up Gmail and ntfy to deliver agent responses by email and mobile push."
+    "text": "Agent Response Notifications: Set up Gmail and ntfy to deliver agent responses by email and mobile push.",
+    "projectId": "agent-response-notifications",
+    "technologies": [
+      "Gmail",
+      "ntfy"
+    ]
   },
   {
     "title": "Remote CLI",
     "topics": "PuTTY Tailscale Linux",
     "page": 2,
-    "text": "Private Remote CLI Access: Built a Python-based setup with PuTTY and Tailscale to run Linux commands on my computer over a private connection, with a web app accessible from iOS and desktop browsers. Demo: terminus-web.vercel.app"
+    "text": "Private Remote CLI Access: Built a Python-based setup with PuTTY and Tailscale to run Linux commands on my computer over a private connection, with a web app accessible from iOS and desktop browsers. Demo: terminus-web.vercel.app",
+    "projectId": "remote-cli",
+    "technologies": [
+      "Python",
+      "Tailscale"
+    ],
+    "projectLink": "https://terminus-web.vercel.app"
   },
   {
     "title": "Wearable ECG",
     "topics": "collaboration quantization embedded model targets",
     "page": 2,
-    "text": "Wearable ECG Beat Counting: Collaboration with a university peer to count heartbeats from sensor ECG waveforms. Targets: over 98% beat-counting accuracy and a model size of 2 MB through quantization for small devices such as smartwatches."
+    "text": "Wearable ECG Beat Counting: Collaboration with a university peer to count heartbeats from sensor ECG waveforms. Targets: over 98% beat-counting accuracy and a model size of 2 MB through quantization for small devices such as smartwatches.",
+    "projectId": "wearable-ecg",
+    "technologies": [
+      "ECG",
+      "Quantization"
+    ]
   },
   {
     "title": "Open-source application study",
     "topics": "payments streaming",
     "page": 2,
-    "text": "Open-Source Application Study: Analyzed MIT-licensed source code to learn how video streaming, payment workflows, authentication and the Model Context Protocol (MCP) are implemented."
+    "text": "Open-Source Application Study: Analyzed MIT-licensed source code to learn how video streaming, payment workflows, authentication and the Model Context Protocol (MCP) are implemented.",
+    "projectId": "open-source-application-study",
+    "technologies": [
+      "MCP",
+      "Authentication"
+    ]
   },
   {
     "title": "Optifruit thesis",
     "topics": "computer vision agriculture orchard fruit disease research thesis",
     "page": 2,
-    "text": "European Canker Detection | Master’s thesis, Optifruit Robotics AB | Jan–Apr 2025: Prepared RGB and near- infrared images of apple orchards and evaluated YOLOv8 detection models on images with and without marking tape."
+    "text": "European Canker Detection | Master’s thesis, Optifruit Robotics AB | Jan–Apr 2025: Prepared RGB and near- infrared images of apple orchards and evaluated YOLOv8 detection models on images with and without marking tape.",
+    "projectId": "optifruit-thesis",
+    "technologies": [
+      "YOLOv8",
+      "RGB/NIR"
+    ],
+    "projectLink": "https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A1989213"
   },
   {
     "title": "University West machine vision",
     "topics": "OpenCV ArUco inspection automation",
     "page": 2,
-    "text": "Machine Vision and Image Processing | University West, Trollhättan | Oct 2024–Jan 2025: Built Python/OpenCV systems for object detection, 2D-to-3D modeling and sorting. Used NumPy, binarization, edge detection and color channels to assess needle size, color, orientation and defects. Built a live interface for object detection and measurement using ArUco markers."
+    "text": "Machine Vision and Image Processing | University West, Trollhättan | Oct 2024–Jan 2025: Built Python/OpenCV systems for object detection, 2D-to-3D modeling and sorting. Used NumPy, binarization, edge detection and color channels to assess needle size, color, orientation and defects. Built a live interface for object detection and measurement using ArUco markers.",
+    "projectId": "university-west-machine-vision",
+    "technologies": [
+      "OpenCV",
+      "ArUco",
+      "Python"
+    ]
   },
   {
     "title": "Mobile applications",
     "topics": "React Native Android MongoDB",
     "page": 2,
-    "text": "Mobile Application Development: Built React Native apps using the Android SDK, integrating gyroscope, Bluetooth, multitouch and device-drop alerts. Used MongoDB for a movie catalog with saving, sharing and recommendations."
+    "text": "Mobile Application Development: Built React Native apps using the Android SDK, integrating gyroscope, Bluetooth, multitouch and device-drop alerts. Used MongoDB for a movie catalog with saving, sharing and recommendations.",
+    "projectId": "mobile-applications",
+    "technologies": [
+      "React Native",
+      "Android",
+      "MongoDB"
+    ]
   },
   {
     "title": "AWS cloud deployment",
     "topics": "Java coursework cloud projects",
     "page": 2,
-    "text": "AWS Cloud Application Deployment: Containerized a Java application with Docker and configured AWS virtual machines, storage and a VPC. Deployed a scalable application using compute, storage, database services, Auto Scaling, load balancing and Amazon EMR. Evaluated resource usage and performance using CloudWatch and GT metrics."
+    "text": "AWS Cloud Application Deployment: Containerized a Java application with Docker and configured AWS virtual machines, storage and a VPC. Deployed a scalable application using compute, storage, database services, Auto Scaling, load balancing and Amazon EMR. Evaluated resource usage and performance using CloudWatch and GT metrics.",
+    "projectId": "aws-cloud-deployment",
+    "technologies": [
+      "Java",
+      "AWS",
+      "Docker"
+    ]
   },
   {
     "title": "Applied machine learning",
     "topics": "academic models algorithms",
     "page": 2,
-    "text": "Applied Machine Learning: Applied K-means, SVM, KNN, RNNs and decision trees in coursework with MNIST, gas sensor readings, housing data and population data."
+    "text": "Applied Machine Learning: Applied K-means, SVM, KNN, RNNs and decision trees in coursework with MNIST, gas sensor readings, housing data and population data.",
+    "projectId": "applied-machine-learning",
+    "technologies": [
+      "SVM",
+      "KNN",
+      "RNN"
+    ]
   },
   {
     "title": "Technical skills",
@@ -132,9 +241,143 @@
     "text": "Education University West, Sweden Master’s studies in AI and Automation; expected January 2027. JNTU Kakinada BTech in Computer Science and Engineering in collaboration with Blekinge Institute of Technology; First Class."
   },
   {
+    "title": "PLC programming at University West",
+    "topics": "PLC PLCs programmable logic controller controllers industrial automation TwinCAT structured text ladder logic HMI AGV",
+    "sourcePath": "/Experience#plc-programming",
+    "text": "Sai Ram has hands-on PLC programming experience. At University West he used TwinCAT 3 to program controls for a simulated automated guided vehicle (AGV), including command handshakes, movement tracking, stop and reset handling, and an HMI showing the vehicle’s state.",
+    "projectId": "plc-programming-at-university-west",
+    "technologies": [
+      "TwinCAT",
+      "PLC",
+      "HMI"
+    ]
+  },
+  {
     "title": "Certifications",
     "topics": "certificates credentials courses",
     "page": 2,
     "text": "Certifications Advanced Ethical Hacking Workshop Certificate (IIT Hyderabad, India); Microsoft Certified: Azure Fundamentals; Java SE 8 Programmer (HackerRank, Feb 2023); Data Analysis with Python (freeCodeCamp, Jan 2023)."
+  },
+  {
+    "title": "PlotEye real-estate e-commerce",
+    "text": "Built a C# and .NET catalog, cart and checkout with payment integration and map-based location selection.",
+    "topics": "Real-estate E-Commerce Platform ecommerce PlotEye",
+    "projectId": "ploteye-real-estate-e-commerce",
+    "technologies": [
+      "C#",
+      ".NET",
+      "Maps"
+    ],
+    "sourcePath": "/Projects#ploteye-real-estate-e-commerce"
+  },
+  {
+    "title": "Waste image classification",
+    "text": "Compared MobileNet, DenseNet121, ResNet50 and VGG19 for organic and recyclable waste classification in a joint bachelor’s thesis at BTH.",
+    "topics": "transfer learning deep learning recycling",
+    "projectId": "waste-image-classification",
+    "technologies": [
+      "Python",
+      "TensorFlow/Keras"
+    ],
+    "sourcePath": "/Projects#waste-image-classification"
+  },
+  {
+    "title": "Sensor calibration",
+    "text": "Processed more than 9,000 time-series records in a University West project using PCA and KNN imputation. Evaluated ANN and LSTM models using MAE, MSE and RMSE.",
+    "topics": "sensor calibration time series regression",
+    "projectId": "sensor-calibration",
+    "technologies": [
+      "PCA",
+      "KNN",
+      "LSTM"
+    ],
+    "sourcePath": "/Projects#sensor-calibration"
+  },
+  {
+    "title": "Generative AI document assistant",
+    "text": "Built an independent PDF and CSV question-answering assistant using LangChain, embeddings, FAISS or Chroma, and OpenAI or Llama models, with Streamlit and FastAPI.",
+    "topics": "chatbot RAG document retrieval",
+    "projectId": "generative-ai-document-assistant",
+    "technologies": [
+      "LangChain",
+      "FAISS",
+      "Chroma"
+    ],
+    "sourcePath": "/Projects#generative-ai-document-assistant"
+  },
+  {
+    "title": "Portfolio assistant",
+    "text": "Built a résumé chat for this ASP.NET Core portfolio. It searches public experience and project passages, grounds Gemini answers in those sources, exposes read-only search through MCP, and supports requested PDF delivery through Gmail.",
+    "topics": "side chat resume assistant dotnet C#",
+    "projectId": "portfolio-assistant",
+    "technologies": [
+      "ASP.NET Core",
+      "Gemini",
+      "LangChain",
+      "MCP"
+    ],
+    "projectLink": "https://github.com/sairam1200/dotnet-portfolio",
+    "sourcePath": "/Projects#portfolio-assistant"
+  },
+  {
+    "title": "Glimma AI and Sparly",
+    "text": "Worked on sensor-failure detection, disease-risk modelling and ECG preprocessing. A compact model for wearable devices was a design target.",
+    "topics": "Glimma Sparly machine learning sensor failure health",
+    "projectId": "glimma-ai-and-sparly",
+    "technologies": [
+      "Python",
+      "Machine learning"
+    ],
+    "sourcePath": "/Projects#glimma-ai-and-sparly"
+  },
+  {
+    "title": "Industrial robotics",
+    "text": "University West academic automation work included programming ABB robots with RAPID and working with I/O, calibration and operator control.",
+    "topics": "Industry 4.0 Virtual Factory automation systems robotics",
+    "projectId": "industrial-robotics",
+    "technologies": [
+      "ABB",
+      "RAPID"
+    ],
+    "sourcePath": "/Projects#industrial-robotics"
+  },
+  {
+    "title": "Gaddr Drive",
+    "text": "Designed storage for Gaddr Drive and worked on Mail/Drive integration, shared authentication and public and private file links.",
+    "topics": "file storage drive mail",
+    "projectId": "gaddr-drive",
+    "technologies": [
+      "Storage",
+      "Authentication"
+    ],
+    "sourcePath": "/Projects#gaddr-drive"
+  },
+  {
+    "title": "Contact and availability",
+    "topics": "notice availability onsite hybrid contact recruiter start",
+    "text": "The portfolio lists availability for hybrid or onsite roles after a 15-day notice period. Use the Contact page for public email, phone and profile links.",
+    "sourcePath": "/Contact"
+  },
+  {
+    "title": "Public profiles",
+    "topics": "github linkedin portfolio source code repository profile links",
+    "text": "The portfolio links to Sai Ram’s GitHub profile (github.com/sairam1200) and LinkedIn profile (linkedin.com/in/sairam-chikkala).",
+    "sourcePath": "/Contact"
+  },
+  {
+    "title": "Gaddr GraphRAG matching research",
+    "text": "Researched graph-based retrieval for matching at Gaddr. This work was exploratory; the documented deployed job-seeking portal is a separate project.",
+    "topics": "matching recommendations prototype research graph retrieval GraphRAG",
+    "projectId": "gaddr-graphrag-research",
+    "technologies": [
+      "GraphRAG"
+    ],
+    "sourcePath": "/Projects#gaddr-graphrag-research"
+  },
+  {
+    "title": "ABB robot training",
+    "text": "Sai Ram lists an ABB Industries Robot Certificate covering industrial robot control and operation.",
+    "topics": "ABB robotics certificate training",
+    "sourcePath": "/Certifications"
   }
 ]

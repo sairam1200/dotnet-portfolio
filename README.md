@@ -8,7 +8,7 @@ A personal portfolio for Naga Veera Sai Ram (Sairam Chikkala), built with C# and
 2. **Custom design:** `wwwroot/css/site.css` defines responsive layouts, typography, colors, portrait treatments, and animations. The current interface uses custom CSS and vanilla JavaScript, with no frontend package install or bundler required.
 3. **Interactions:** `wwwroot/js/site.js` handles mobile navigation, scroll reveals, back-to-top navigation, and chat requests. The Gaddr section uses a Canvas orb animation adapted from a user-supplied Gaddr BrandOrbs package.
 4. **Presentation modes:** Forge (`?mode=forge`, the default) enables motion effects. Pencil (`?mode=pencil`) provides a static presentation. The frontend also checks the browser's reduced-motion preference.
-5. **R?sum? assistant:** The left panel uses LangChain, Gemini Flash and a local keyword index. Highlight a skill or experience and choose Ask why for a grounded answer with page citations.
+5. **R?sum? assistant:** The right panel uses LangChain, Gemini Flash and a local keyword index. Highlight a skill or experience and choose Ask why for a grounded answer with page citations.
 6. **Verification and deployment:** Playwright browser scripts cover routes, viewports, interactions, motion, and screenshots. A PowerShell script measures local load timings. A multi-stage Dockerfile packages the .NET app, and Railway is configured to use it.
 
 The chat uses LangChain and the ASP.NET Core MCP SDK, with an in-memory r?sum? index. Content is maintained in Razor pages and static assets.

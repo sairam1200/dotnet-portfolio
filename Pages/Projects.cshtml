@@ -1,4 +1,5 @@
 @page
+@inject MyPortforlioWebsite.Services.ResumeSearch Catalog
 @{
     ViewData["Title"] = "Projects";
     var mode = Request.Query["mode"].ToString().ToLowerInvariant() == "pencil" ? "pencil" : "forge";
@@ -7,14 +8,24 @@
 <div class="container page-container projects-page">
     <header class="page-header" data-reveal><h1>Featured Projects</h1><p>Products and engineering systems built across social discovery, automation, AI, automotive, and commerce.</p></header>
     <section class="projects-grid">
-        <article class="project-card" data-reveal><h2>Gaddr Social Discovery Platform</h2><p>Responsive social product with personalized discovery, trending search, history-aware experiences, platform switching, and reliable deployment workflows.</p><div class="tech-stack"><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Docker</span></div></article>
-        <article class="project-card" data-reveal><h2>Connected Automotive Applications</h2><p>Automotive software tested through DHU on Linux, integrated with ECU/MCU hardware, and supported by scalable Azure microservices.</p><div class="tech-stack"><span>C++</span><span>Kotlin</span><span>Java</span><span>Azure</span></div></article>
-        <article class="project-card" data-reveal><h2>Industry 4.0 Virtual Factory</h2><p>University West academic project. AGV simulation combining Siemens PLC, TwinCAT, HMI, Python REST services, MySQL, OpenCV inspection, and ABB RAPID robotics.</p><div class="tech-stack"><span>PLC</span><span>Python</span><span>OpenCV</span><span>ABB RAPID</span></div></article>
-        <article class="project-card" data-reveal><h2>Autonomous Orchard Intelligence</h2><p>Optifruit Robotics AB thesis research, Jan-Apr 2025. Machine-vision system using deep learning, RGB-D cameras, and optical sensors to map trees and analyze fruit distribution.</p><div class="tech-stack"><span>TensorFlow</span><span>OpenCV</span><span>RGB-D</span></div></article>
-        <article class="project-card" data-reveal><h2>Real-estate E-Commerce Platform</h2><p>Full-stack C# and .NET platform with catalog, shopping cart, secure checkout, payment gateway, and map APIs.</p><div class="tech-stack"><span>C#</span><span>.NET</span><span>Payments</span><span>Map APIs</span></div></article>
-        <article class="project-card" data-reveal><h2>Scalable AWS Cloud Application</h2><p>BTH academic project. Containerized Java application composed from AWS compute, storage, database, autoscaling, load-balancing, EMR, and CloudWatch services.</p><div class="tech-stack"><span>Java</span><span>AWS</span><span>Docker</span><span>CloudWatch</span></div></article>
-        <article class="project-card" data-reveal><h2>Waste Image Classification</h2><p>BTH thesis, Feb-Aug 2022. Compared MobileNet, DenseNet, ResNet and VGG on recyclable/non-recyclable waste images using transfer learning.</p><div class="tech-stack"><span>Python</span><span>OpenCV</span><span>Transfer Learning</span></div></article>
-        <article class="project-card" data-reveal><h2>Sensor Calibration</h2><p>University West academic project using 9,000+ time-series records, PCA, KNN imputation and ANN/LSTM models, evaluated with MAE, MSE and RMSE.</p><div class="tech-stack"><span>PCA</span><span>ANN</span><span>LSTM</span></div></article>
+        @foreach (var project in Catalog.Projects)
+        {
+            <article id="@project.ProjectId" class="project-card" data-reveal>
+                <h2>@project.Title</h2>
+                <p>@project.Text</p>
+                <div class="tech-stack">
+                    @foreach (var technology in project.Technologies ?? [])
+                    {
+                        <span>@technology</span>
+                    }
+                </div>
+                @if (project.ProjectLink is not null)
+                {
+                    <a href="@project.ProjectLink" target="_blank" rel="noopener">Open project resource</a>
+                }
+                <button type="button" class="pill-button" data-ask-project="@project.Title">Ask about this project</button>
+            </article>
+        }
     </section>
     <div class="back-row"><a class="btn btn-primary btn-lg" asp-page="/Index" asp-route-mode="@mode">← Back to Portfolio</a></div>
 </div>

@@ -5,9 +5,10 @@ using ModelContextProtocol.Server;
 
 namespace MyPortforlioWebsite.Services;
 
-public sealed record ResumePassage(string Title, string Topics, int Page, string Text)
+public sealed record ResumePassage(string Title, string Topics, int? Page, string Text, string? SourcePath = null,
+    string? ProjectId = null, string[]? Technologies = null, string? ProjectLink = null)
 {
-    public string Url => $"https://chikkala-portfolio.vercel.app/files/Sairam-Chikkala-Resume.pdf#page={Page}";
+    public string Url => "https://chikkala-portfolio.vercel.app" + (SourcePath ?? $"/files/Sairam-Chikkala-Resume.pdf#page={Page}");
 }
 
 public sealed class ResumeSearch
@@ -19,7 +20,7 @@ public sealed class ResumeSearch
     {
         using var file = File.OpenRead(Path.Combine(environment.ContentRootPath, "Data", "resume.json"));
         var passages = JsonSerializer.Deserialize<ResumePassage[]>(file, JsonSerializerOptions.Web)!;
-        entries = passages.Select(p => (p, Terms($"{p.Title} {p.Topics} {p.Text}"))).ToArray();
+        entries = passages.Select(p => (p, Terms($"{p.Title} {p.Topics} {p.Text} {string.Join(" ", p.Technologies ?? [])}"))).ToArray();
         weights = entries.SelectMany(e => e.Terms).GroupBy(t => t)
             .ToDictionary(g => g.Key, g => Math.Log(1 + entries.Length / (double)g.Count()));
     }
@@ -35,7 +36,7 @@ public sealed class ResumeSearch
     [Description("Search Sai Ram's public résumé and portfolio for supporting passages and source links.")]
     public ResumePassage[] Search([Description("A résumé topic, employer, technology or question")] string query)
     {
-        if (string.IsNullOrWhiteSpace(query) || query.Length > 500) return [];
+        if (string.IsNullOrWhiteSpace(query) || query.Length > 500 || PortfolioPrivacy.RequestsPrivateDetails(query)) return [];
         return SearchContext(query, null);
     }
 
@@ -45,8 +46,12 @@ public sealed class ResumeSearch
         var context = Terms(section ?? "");
         if (terms.Count == 0 && query.Contains("who", StringComparison.OrdinalIgnoreCase)) terms.Add("overview");
         return entries.Select(e => (e.Passage, Score: e.Terms.Intersect(terms).Sum(t => weights[t])
-            + 0.6 * e.Terms.Intersect(context).Sum(t => weights[t])))
+            + 0.6 * e.Terms.Intersect(context).Sum(t => weights[t])
+            + (query.Equals(e.Passage.Title, StringComparison.OrdinalIgnoreCase) ? 100 : 0)))
             .Where(hit => hit.Score > 0).OrderByDescending(hit => hit.Score)
             .Take(3).Select(hit => hit.Passage).ToArray();
     }
+
+    public IEnumerable<ResumePassage> AllPassages => entries.Select(e => e.Passage);
+    public IEnumerable<ResumePassage> Projects => AllPassages.Where(p => p.ProjectId is not null);
 }
